@@ -39,9 +39,11 @@ Multiplayer disaster tabletop exercise (TTX) for Malaysian agencies. One host sc
 
 ## Public version: still open
 
-1. Publish to Cloudflare. Not done yet.
+Live at https://ttx-bencana.ttx-bencana.workers.dev (first published 28 December 2026). Check it with `node test/live.test.mjs <address>`; wait a few minutes after publishing, because new files take time to spread.
+
+1. Anyone who knows the address can host a session. A host PIN is not built.
 2. Test on real Android and iPhone devices with `docs/phone-test.md`. Not done yet.
-3. Measure orders on the host screen within 1 second over the internet. Only measured on one computer so far.
+3. Confirm orders reach the host screen within 1 second over the internet, on a normal connection. First live try was on a very slow line (about 8 KB/s): typically 0.3 s, slowest 1.1 to 1.3 s.
 
 ## Not built yet (planned for phase 1)
 
