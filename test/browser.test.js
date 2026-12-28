@@ -1,7 +1,7 @@
-// Host and one phone in two tabs of one browser. Needs: npm install, npx playwright install chromium
+// Fallback without a server: host and one phone in two tabs of one browser. Needs: npm install, npx playwright install chromium
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert');
 const pub = path.join(__dirname, '../public'), shots = path.join(__dirname, 'shots'); fs.mkdirSync(shots, { recursive: true });
-const srv = http.createServer((q, r) => { const f = path.join(pub, q.url === '/' ? 'index.html' : path.basename(q.url)); try { const b = fs.readFileSync(f); r.setHeader('content-type', f.endsWith('.html') ? 'text/html' : 'text/javascript'); r.end(b); } catch { r.statusCode = 404; r.end(); } });
+const srv = http.createServer((q, r) => { const f = path.join(pub, q.url === '/' ? 'index.html' : path.normalize(q.url.split('?')[0])); try { const b = fs.readFileSync(f); r.setHeader('content-type', f.endsWith('.html') ? 'text/html' : 'text/javascript'); r.end(b); } catch { r.statusCode = 404; r.end(); } });
 (async () => {
   await new Promise(r => srv.listen(0, r)); const url = `http://localhost:${srv.address().port}/`, errors = [];
   const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), ctx = await b.newContext();

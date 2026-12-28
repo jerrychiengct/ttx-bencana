@@ -5,9 +5,14 @@ Multiplayer disaster tabletop exercise (TTX) for Malaysian agencies. One host sc
 ## Run and test
 
 - `npm install`
-- `npm start` serves `public/`
+- `npm start` runs the site and the room server on this computer; `npm run start:lan` also lets phones on the same Wi-Fi join (open the host screen by the computer's network address, not `localhost`, so the QR works)
+- `npm run deploy` publishes to Cloudflare (needs the owner's sign-in; ask first)
 - `npm test` plays a full exercise with computer players
-- `npm run test:browser` checks host plus phone in two tabs (first run `npx playwright install chromium`; set `CHROME` to use an installed Chrome)
+- `npm run test:server` checks the server directly: forged orders, resends, restart, 30 phones
+- `npm run test:phones` runs 1 host and 9 phones in real browser pages (one part: `node test/phones.test.mjs play`)
+- `npm run test:browser` checks the fallback without a server, in two tabs
+- Browser tests need `npx playwright install chromium` once, or `CHROME` set to an installed Chrome
+- Real phones: `docs/phone-test.md`
 
 ## Files (plain scripts, no build step)
 
@@ -15,24 +20,28 @@ Multiplayer disaster tabletop exercise (TTX) for Malaysian agencies. One host sc
 - `public/text.js`: all wording as `[Bahasa Melayu, English]`, plus the reference shown for each step.
 - `public/scene.js`: terrain, the phone's 2D map, and the 3D table (three.js r128).
 - `public/app.js`: screens, role panels, the link between phones and host (`openNet`), and the after-action review.
+- `public/net.js`: the phone and host side of the server link: reconnecting, and resending orders until answered.
+- `public/vendor/`: unmodified copies of three.js r128 and qrcode-generator 2.0.4.
+- `server/room.js`: one room: seats, keys, and every check on a message. No network code.
+- `server/worker.js`: Cloudflare Worker and Durable Object: sockets, clock, saving. Settings in `wrangler.jsonc`.
 - `public/index.html`: layout and styles.
 
 ## How it works
 
-- The host browser runs the only copy of the simulation. Phones send orders and receive state.
-- Message topics: `open` (lobby), `hi`, `seat`, `cmd`, `ack`, `bye`, `sa` (core state and units), `sb` (casualties, log, seats).
-- `openNet` uses Claude's room when the page runs as a Claude artifact, otherwise BroadcastChannel, which only links tabs in one browser. **There is no internet link between devices outside Claude yet.**
+- The server runs the only copy of the simulation, one Durable Object per room code. Host and phones send orders and receive state.
+- Each phone has a private random key, and the host has another. The key decides the seat; names prove nothing. Never send a key to another client.
+- Every order has an id. The client resends until answered; the server runs each id once.
+- A dropped phone keeps its seat until the host frees it. If the host is gone for 60 seconds the exercise pauses, then resumes when it returns.
+- Rooms are deleted when the host leaves, or about 12 hours after they were opened.
+- Message topics: `hi`, `seat`, `cmd`, `leave`, `ctl` (host controls), `ack`, `me` (own seats), `bye`, `sa` (core state and units), `sb` (casualties, log, seats), `sh` (host only: injects, disconnected seats). `open` (lobby) is used only without the server.
+- `openNet` picks Claude's room inside a Claude artifact, then the room server, then BroadcastChannel (tabs in one browser). In the first and last, the host browser still runs the simulation.
 - 1 map unit = 100 m. At 1x the clock runs 6 times real time.
 
-## Next job: public version
+## Public version: still open
 
-1. Host it so any phone can join by QR, with no account or install.
-2. Add a real-time server behind `openNet` with the same interface (`lobby`, `open`, `join` returning `send` and `close`).
-3. Check every order on the server. Never trust the role or seat a phone claims.
-4. Replace the `QR` constant in `app.js`: it is a fixed image of the private Claude artifact link. Generate it from the live address and room code.
-5. Keep the session when the host refreshes, and let a dropped phone return to its seat. Today a host refresh ends the session.
-6. Test on real Android and iPhone devices. This has not been done.
-7. Target: 30 phones in one room, orders on the host screen within 1 second.
+1. Publish to Cloudflare. Not done yet.
+2. Test on real Android and iPhone devices with `docs/phone-test.md`. Not done yet.
+3. Measure orders on the host screen within 1 second over the internet. Only measured on one computer so far.
 
 ## Not built yet (planned for phase 1)
 

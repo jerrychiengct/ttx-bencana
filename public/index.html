@@ -2,7 +2,7 @@
 <html lang="ms"><head><meta charset="utf-8"><title>TTX Bencana</title>
 <meta name="claude:search" content="A multiplayer disaster tabletop exercise (TTX) for Malaysian agencies. A 3D relief map shows a chemical tanker crash near a coastal town, and each player commands one agency by tapping on a phone. Bilingual Malay and English, with triage, zones, hospital alerts, evacuation and an after-action review. Also: disaster simulation, latihan meja, incident command game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--sky:light-dark(#bfe3ee,#12303c);--bg:light-dark(#fbfbf2,#0f1d24);--card:light-dark(#ffffff,#182b34);--ink:light-dark(#13242e,#eef3ec);--dim:light-dark(#4d5f69,#a9bbc2);--line:light-dark(#d5dcd6,#2d434d);--act:light-dark(#13242e,#eef3ec);--on:light-dark(#ffffff,#0f1d24);--hot:#c4231c;--soft:light-dark(#eef3ea,#20363f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -50,7 +50,7 @@ input[type=text],select,textarea{background:var(--card);border:1.5px solid var(-
 .cam{position:absolute;right:12px;top:12px;display:flex;gap:6px}.cam .sm{background:var(--bg)}
 </style>
 <section id="scene"><canvas id="gl"></canvas><div id="ticker"></div><div class="cam" id="cam"><button class="sm" id="camS"></button><button class="sm" id="camA"></button></div>
-<div id="home"><claude-share style="position:absolute;right:14px;top:14px"></claude-share><div class="t"><h1>TTX Bencana</h1><p id="tag"></p></div>
+<div id="home"><claude-share style="position:absolute;right:14px;top:14px"></claude-share><div class="t"><span id="drill2"></span><h1>TTX Bencana</h1><p id="tag"></p></div>
 <div id="start"><label><span id="l_state"></span><select id="state"></select></label><label><span id="l_name"></span><input type="text" id="name" maxlength="18" autocomplete="off"></label><label><span id="l_lang"></span><button class="sm" id="lang2" style="min-height:46px;text-align:left;font-size:16px"></button></label>
 <button class="go r" id="bsolo"></button><button class="go" id="bhost"></button><button class="go o" id="bjoin"></button><div id="rooms" class="full"></div></div></div></section>
 <style>
@@ -72,8 +72,10 @@ input[type=text],select,textarea{background:var(--card);border:1.5px solid var(-
 .feed{font-size:14px;margin:0 0 20px;padding:0;list-style:none}.feed li{padding:5px 0;border-bottom:1px solid var(--line)}.feed b{font-variant-numeric:tabular-nums;margin-right:7px}.feed .bad{color:light-dark(#a81812,#ff9a92);font-weight:700}
 .slide{display:grid;gap:4px;font-weight:700;font-size:15px;margin-bottom:10px}input[type=range]{width:100%;height:34px;accent-color:var(--c,#d9201a)}
 .seat{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}.seat i{width:11px;height:26px;border-radius:2px;flex:none}.seat span{flex:none;margin-left:auto;color:var(--dim);font-weight:600;text-align:right}
-.code{display:flex;gap:14px;align-items:center;margin-bottom:12px}.code b{font-size:46px;font-weight:900;letter-spacing:.08em;line-height:1;padding-top:8px}.code img{width:112px;height:112px;background:#fff;padding:6px;border-radius:5px}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#13242e;color:#fff;font-weight:700;padding:11px 16px 8px;border-radius:7px;width:max-content;max-width:min(92vw,460px);z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.3)}#toast.bad{background:var(--hot)}
+.code{display:flex;gap:14px;align-items:center;margin-bottom:12px}.code b{font-size:46px;font-weight:900;letter-spacing:.08em;line-height:1;padding-top:8px}.code .qr{flex:none;width:112px;background:#fff;border-radius:5px;overflow:hidden}.code .qr svg{display:block;width:100%;height:auto}.code.big{display:block}.code.big .qr{width:100%;max-width:300px;margin-bottom:8px}.seat em{display:block;color:light-dark(#a81812,#ff9a92);font-style:normal;font-weight:700}.fr{min-height:36px;min-width:36px;padding:0;margin-left:2px;font-size:20px;line-height:1;flex:none}#drill2{display:inline-block;background:var(--hot);color:#fff;font-weight:800;padding:3px 9px 1px;font-size:14px;margin-bottom:10px}
+#line{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:15;background:#ffd34d;color:#1c1a10;font-weight:800;font-size:15px;padding:7px 16px 5px;border-radius:7px 7px 0 0;width:max-content;max-width:94vw}#line.bad{background:var(--hot);color:#fff}
+.invite #start label:first-child,.invite #bsolo,.invite #bhost,.invite #bjoin{display:none}.invite #rooms .go{width:100%}.no3d #cam{display:none}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:52px;background:#13242e;color:#fff;font-weight:700;padding:11px 16px 8px;border-radius:7px;width:max-content;max-width:min(92vw,460px);z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.3)}#toast.bad{background:var(--hot)}
 </style>
 <main id="panel"></main></div>
 <style>
@@ -86,8 +88,8 @@ input[type=text],select,textarea{background:var(--card);border:1.5px solid var(-
 .q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.q label{font-weight:700;display:grid;gap:6px}.q textarea{min-height:110px;resize:vertical}@media(max-width:640px){.q{grid-template-columns:minmax(0,1fr)}}
 .end{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 </style>
-<section id="aar" hidden></section><div id="toast" role="status" hidden></div>
+<section id="aar" hidden></section><div id="toast" role="status" hidden></div><div id="line" role="status" hidden></div>
 <script src="sim.js"></script><script src="text.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="vendor/qrcode.js"></script><script src="net.js"></script>
 <script src="scene.js"></script><script src="app.js"></script>
 </body></html>

@@ -1,11 +1,20 @@
 {
   "name": "ttx-bencana",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
-    "start": "npx serve public",
+    "start": "wrangler dev",
+    "start:lan": "wrangler dev --ip 0.0.0.0",
+    "deploy": "wrangler deploy",
     "test": "node test/engine.test.js",
+    "test:server": "node test/server.test.mjs",
+    "test:phones": "node test/phones.test.mjs",
     "test:browser": "node test/browser.test.js"
   },
-  "devDependencies": { "playwright": "^1.40.0", "three": "0.128.0" }
+  "devDependencies": {
+    "playwright": "^1.40.0",
+    "qrcode-generator": "2.0.4",
+    "three": "0.128.0",
+    "wrangler": "4.177.0"
+  }
 }
