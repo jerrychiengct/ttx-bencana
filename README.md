@@ -11,6 +11,22 @@ TTX Bencana is a disaster tabletop exercise that runs in the browser. The room w
 >
 > It is not operational or clinical guidance. The district is fictional and no patient data is used. In a real emergency, call 999.
 
+## How to use it
+
+**With a group**
+
+1. Open <https://ttx-bencana.ttx-bencana.workers.dev> on a computer connected to a projector or TV. Choose a state, then press **Host a session**.
+2. Players scan the QR code with a phone camera, or press **Join with a phone** and enter the four-letter code.
+3. Each player enters a name and chooses a seat. A first name is enough.
+4. The host presses **Start the exercise**. The computer plays the empty seats.
+5. Players give orders by tapping their phones. The next step is shown under the role name.
+6. The host can pause, change the speed, or add surprises such as media arriving or the wind shifting.
+7. At the end, discuss the review together and press **Copy report**. Do this before the host leaves, because the session is then deleted.
+
+**On your own:** press **Play alone**. You start as the Commander and can change seats in the row at the top.
+
+**If a phone drops out:** open the same page again on the same phone. Your seat is kept.
+
 ## The host screen
 
 <img src="docs/pictures/host.png" alt="Host screen at minute 28. Smoke drifts east over the command post, fire crews work inside the red ring, and a side panel shows the QR code and nine seats.">
@@ -60,7 +76,7 @@ Still to be checked by people who do the job:
 - Some uniforms and vehicles are unconfirmed. [docs/liveries.md](docs/liveries.md) says which.
 - It has been tested with 30 simulated phones, but not yet with real ones in a hall. The checklist is in [docs/phone-test.md](docs/phone-test.md).
 
-## Run it
+## Run it on your own computer
 
 You need [Node.js](https://nodejs.org).
 
@@ -72,6 +88,14 @@ npm start
 Open the address it prints. To let phones on the same Wi-Fi join, use `npm run start:lan` and open the host screen by the computer's network address, not `localhost`.
 
 `npm test` plays a whole exercise with computer players. The code layout and the other tests are described in [CLAUDE.md](CLAUDE.md).
+
+## About the creator
+
+TTX Bencana is made by [Jerry Chieng Chin Tung](https://github.com/jerrychiengct), as an independent project for disaster training in Malaysia.
+
+I am happy to collaborate with anyone: trainers, responders, designers, developers or translators. Find me on GitHub or [Ko-fi](https://ko-fi.com/jerrychiengct).
+
+The app is free. If it is useful to you, you can [donate on Ko-fi](https://ko-fi.com/jerrychiengct). Donations go to the creator, not to any agency.
 
 ## Credits
 

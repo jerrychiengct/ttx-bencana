@@ -34,10 +34,10 @@ if (parts.includes('header')) {
     *{margin:0;box-sizing:border-box}body{width:1600px;height:720px;position:relative;overflow:hidden;background:#cfe6ec;font-family:Overpass;color:#0f2530}
     img{position:absolute;inset:0;width:100%;height:100%}.far{filter:blur(3.5px);-webkit-mask:linear-gradient(#000 12%,transparent 34%)}
     .t{position:absolute;right:64px;bottom:56px}.tag{display:inline-block;background:#c4231c;color:#fff;font:800 21px/1 Overpass;padding:9px 13px 5px;letter-spacing:.02em}
-    h1{font:900 124px/.86 Overpass;letter-spacing:-.035em;margin:15px 0 0 -6px}p{font:700 25px/1 Overpass;margin-top:4px}
+    h1{font:900 124px/.86 Overpass;letter-spacing:-.035em;margin:15px 0 0 -6px;white-space:nowrap}.mk{width:.76em;height:.76em;margin-right:.14em;vertical-align:-.07em}p{font:700 25px/1 Overpass;margin-top:4px}
     .tri{position:absolute;left:0;right:0;bottom:0;height:22px;display:flex}.tri i{flex:1}</style>
     <img src="${shot}"><img class="far" src="${shot}">
-    <div class="t"><span class="tag">LATIHAN / EXERCISE</span><h1>TTX Bencana</h1><p>Latihan meja bencana / Disaster tabletop exercise</p></div>
+    <div class="t"><span class="tag">LATIHAN / EXERCISE</span><h1><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="8" d="M25.24 5.86A27 27 0 0 1 38.76 5.86M43.62 7.63A27 27 0 0 1 53.98 16.32M56.57 20.80A27 27 0 0 1 58.92 34.12M58.02 39.22A27 27 0 0 1 51.26 50.92M47.29 54.25A27 27 0 0 1 34.59 58.88M29.41 58.88A27 27 0 0 1 16.71 54.25M12.74 50.92A27 27 0 0 1 5.98 39.22M5.08 34.12A27 27 0 0 1 7.43 20.80M10.02 16.32A27 27 0 0 1 20.38 7.63"/><circle cx="32" cy="32" r="16.5" fill="none" stroke="#f2b400" stroke-width="5"/><circle cx="32" cy="32" r="8.5" fill="#d9201a"/></svg>TTX Bencana</h1><p>Latihan meja bencana / Disaster tabletop exercise</p></div>
     <div class="tri"><i style="background:#d9201a"></i><i style="background:#f2b400"></i><i style="background:#1f9d3f"></i><i style="background:#1a1a1a"></i></div>`);
   await p.evaluate(() => Promise.all([[900, 124], [800, 21], [700, 25]].map(([w, z]) => document.fonts.load(`${w} ${z}px Overpass`)))); await p.waitForTimeout(500);
   const loaded = await p.evaluate(() => document.fonts.check('900 124px Overpass') && [...document.fonts].length); await p.screenshot({ path: out('header.jpg'), type: 'jpeg', quality: 90 }); console.log('ok header, fonts', loaded); }

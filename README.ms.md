@@ -11,6 +11,22 @@ TTX Bencana ialah latihan meja bencana yang berjalan dalam pelayar. Semua orang 
 >
 > Ini bukan panduan operasi atau klinikal. Daerah dalam latihan ini rekaan dan tiada data pesakit digunakan. Dalam kecemasan sebenar, hubungi 999.
 
+## Cara guna
+
+**Bersama kumpulan**
+
+1. Buka <https://ttx-bencana.ttx-bencana.workers.dev> pada komputer yang disambung ke projektor atau TV. Pilih negeri, kemudian tekan **Hos sesi**.
+2. Pemain mengimbas kod QR dengan kamera telefon, atau tekan **Sertai dengan telefon** dan masukkan kod empat huruf.
+3. Setiap pemain menulis nama dan memilih kerusi. Nama pertama sudah memadai.
+4. Hos menekan **Mula latihan**. Komputer mengendalikan kerusi kosong.
+5. Pemain memberi arahan dengan menekan skrin telefon. Langkah seterusnya ditunjukkan di bawah nama peranan.
+6. Hos boleh menjeda, mengubah kelajuan, atau menambah kejutan seperti media tiba dan angin berubah.
+7. Selepas tamat, bincangkan semakan bersama dan tekan **Salin laporan**. Buat sebelum hos keluar, kerana sesi dipadam selepas itu.
+
+**Seorang diri:** tekan **Main sendiri**. Anda bermula sebagai Komander dan boleh bertukar kerusi pada baris atas.
+
+**Jika telefon terputus:** buka semula halaman yang sama pada telefon yang sama. Kerusi anda masih disimpan.
+
 ## Skrin hos
 
 <img src="docs/pictures/host.png" alt="Skrin hos pada minit 28. Asap bergerak ke timur melalui pos kawalan, pasukan bomba bekerja dalam zon merah, dan panel sisi menunjukkan kod QR serta sembilan kerusi.">
@@ -60,7 +76,7 @@ Perkara yang masih perlu disemak oleh petugas sebenar:
 - Sebahagian pakaian seragam dan kenderaan belum disahkan. Lihat [docs/liveries.md](docs/liveries.md).
 - Sistem ini telah diuji dengan 30 telefon simulasi, tetapi belum dengan telefon sebenar di dewan. Senarai semaknya ada di [docs/phone-test.md](docs/phone-test.md).
 
-## Cara menjalankan
+## Jalankan pada komputer sendiri
 
 Anda memerlukan [Node.js](https://nodejs.org).
 
@@ -72,6 +88,14 @@ npm start
 Buka alamat yang dipaparkan. Untuk membolehkan telefon pada Wi-Fi yang sama menyertai, gunakan `npm run start:lan` dan buka skrin hos melalui alamat rangkaian komputer, bukan `localhost`.
 
 `npm test` memainkan satu latihan penuh dengan pemain komputer. Susunan kod dan ujian lain diterangkan dalam [CLAUDE.md](CLAUDE.md).
+
+## Tentang pencipta
+
+TTX Bencana dibina oleh [Jerry Chieng Chin Tung](https://github.com/jerrychiengct) sebagai projek bebas untuk latihan bencana di Malaysia.
+
+Saya gembira bekerjasama dengan sesiapa sahaja: jurulatih, pasukan tindak balas, pereka, pembangun atau penterjemah. Hubungi saya melalui GitHub atau [Ko-fi](https://ko-fi.com/jerrychiengct).
+
+Aplikasi ini percuma. Jika ia berguna, anda boleh [menderma melalui Ko-fi](https://ko-fi.com/jerrychiengct). Derma adalah untuk pencipta, bukan mana-mana agensi.
 
 ## Penghargaan
 
