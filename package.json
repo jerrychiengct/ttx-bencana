@@ -1,0 +1,11 @@
+{
+  "name": "ttx-bencana",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "npx serve public",
+    "test": "node test/engine.test.js",
+    "test:browser": "node test/browser.test.js"
+  },
+  "devDependencies": { "playwright": "^1.40.0", "three": "0.128.0" }
+}
