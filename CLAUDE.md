@@ -58,6 +58,7 @@ Resource requests between agencies, text radio channels, rewind to a checkpoint,
 - PDRM, JBPM and APM steps come from the NADMA directive only and need checking by their officers. Triage cards need clinical review.
 - The KKM plan supports START but does not print its steps. It does not mention JumpSTART.
 - Every screen and report shows LATIHAN / EXERCISE.
+- The home screen, the review, the copied report and both READMEs say the project is independent, for training only, and not associated with any agency. Keep that text.
 - Collect a display name only: no IC numbers, no real patient data.
 - Keep the default district fictional. Do not publish real critical sites or response gaps.
 - No agency logos without written permission.

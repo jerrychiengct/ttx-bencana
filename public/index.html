@@ -44,15 +44,15 @@ h1{font-weight:900;font-size:clamp(40px,8.4vw,84px);line-height:.95;letter-spaci
 #start label{display:grid;gap:4px;font-weight:700;font-size:14px;color:var(--dim)}
 input[type=text],select,textarea{background:var(--card);border:1.5px solid var(--line);border-radius:6px;min-height:46px;padding:8px 10px;font-size:16px;width:100%;color:var(--ink)}
 .go{background:var(--act);color:var(--on);border:0;border-radius:6px;min-height:52px;padding:10px 14px 7px;font-weight:800;font-size:17px;text-align:left;line-height:1.15}.go small{display:block;font-weight:600;font-size:13px;opacity:.82;margin-top:3px}.go.r{background:var(--hot);color:#fff}.go.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-#start .full{grid-column:1/-1}#rooms{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
-@media(max-width:640px){#start{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:33vh;gap:9px;padding:13px}#start label:nth-child(2){order:3;grid-column:1/-1}#start .go{order:4;grid-column:1/-1;min-height:48px;padding:8px 12px 5px}#start #rooms{order:5}}
+#start .full{grid-column:1/-1}.disc{font-size:13px;line-height:1.4;font-weight:600;color:var(--dim)}#start .disc{border-top:1px solid var(--line);padding-top:10px}#aar .disc{max-width:72ch;margin-top:32px;font-size:14px}#rooms{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+@media(max-width:640px){#start{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18vh;gap:9px;padding:13px}#start label:nth-child(2){order:3;grid-column:1/-1}#start .go{order:4;grid-column:1/-1;min-height:48px;padding:8px 12px 5px}#start #rooms{order:5}#start .disc{order:6}}
 #ticker{position:absolute;left:12px;bottom:12px;right:12px;max-width:560px;display:grid;gap:4px;pointer-events:none}#ticker div{background:light-dark(rgba(251,251,242,.94),rgba(15,29,36,.92));padding:7px 11px 5px;font-weight:600;font-size:clamp(14px,1.25vw,19px);border-radius:5px}#ticker b{font-variant-numeric:tabular-nums;margin-right:8px}#ticker .bad{background:var(--hot);color:#fff}#ticker .inj{background:#ffd34d;color:#1c1a10}
 .cam{position:absolute;right:12px;top:12px;display:flex;gap:6px}.cam .sm{background:var(--bg)}
 </style>
 <section id="scene"><canvas id="gl"></canvas><div id="ticker"></div><div class="cam" id="cam"><button class="sm" id="camS"></button><button class="sm" id="camA"></button></div>
 <div id="home"><claude-share style="position:absolute;right:14px;top:14px"></claude-share><div class="t"><span id="drill2"></span><h1>TTX Bencana</h1><p id="tag"></p></div>
 <div id="start"><label><span id="l_state"></span><select id="state"></select></label><label><span id="l_name"></span><input type="text" id="name" maxlength="18" autocomplete="off"></label><label><span id="l_lang"></span><button class="sm" id="lang2" style="min-height:46px;text-align:left;font-size:16px"></button></label>
-<button class="go r" id="bsolo"></button><button class="go" id="bhost"></button><button class="go o" id="bjoin"></button><div id="rooms" class="full"></div></div></div></section>
+<button class="go r" id="bsolo"></button><button class="go" id="bhost"></button><button class="go o" id="bjoin"></button><div id="rooms" class="full"></div><p class="disc full" id="disc"></p></div></div></section>
 <style>
 #mzoom{position:absolute;right:8px;top:8px;background:var(--bg)}#pickb{position:absolute;left:0;right:0;bottom:0;background:#ffd34d;color:#1c1a10;font-weight:800;padding:8px 12px 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}#pickb button{background:#1c1a10;color:#fff;border:0;border-radius:5px;min-height:40px;padding:4px 14px 2px;font-weight:700}
 </style>
