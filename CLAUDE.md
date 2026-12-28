@@ -12,6 +12,7 @@ Multiplayer disaster tabletop exercise (TTX) for Malaysian agencies. One host sc
 - `npm run test:phones` runs 1 host and 9 phones in real browser pages (one part: `node test/phones.test.mjs play`)
 - `npm run test:browser` checks the fallback without a server, in two tabs
 - Browser tests need `npx playwright install chromium` once, or `CHROME` set to an installed Chrome
+- `node test/look.mjs` draws each vehicle and uniform close up; sources and unchecked colours are in `docs/liveries.md`
 - Real phones: `docs/phone-test.md`
 
 ## Files (plain scripts, no build step)
