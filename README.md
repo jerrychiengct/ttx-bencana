@@ -103,6 +103,12 @@ I am happy to collaborate with anyone: trainers, responders, designers, develope
 
 The app is free. If it is useful to you, you can [support the developer on Ko-fi](https://ko-fi.com/jerrychiengct). The money goes to the developer personally. It is not a charity or disaster relief collection, and nothing goes to any agency.
 
+## License
+
+Copyright (C) 2026 Jerry Chieng Chin Tung. TTX Bencana is licensed under the [GNU Affero General Public License, version 3](LICENSE) (AGPL-3.0). You can use, change and share it. If you share a changed version, or let others use one over a network, you must offer them its source code under the same license.
+
+The license does not cover the name "TTX Bencana" or the logo, wherever they appear. Give a changed version its own name and logo, so nobody mistakes it for the original. The files in `public/vendor/` keep their own MIT licenses.
+
 ## Credits
 
 3D by [three.js](https://threejs.org), codes by [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), type set in [Overpass](https://fonts.google.com/specimen/Overpass). Every picture here comes from the app itself; `node docs/pictures/make.mjs` makes them again.

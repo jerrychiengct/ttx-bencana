@@ -60,6 +60,7 @@ Resource requests between agencies, text radio channels, rewind to a checkpoint,
 - The KKM plan supports START but does not print its steps. It does not mention JumpSTART.
 - Every screen and report shows LATIHAN / EXERCISE.
 - The home screen, the review, the copied report and both READMEs say the project is independent, for training only, and not associated with any agency. Keep that text.
+- License is AGPL-3.0 (`LICENSE`, unmodified). The name and logo are not covered; both READMEs say so. Add only code and media whose license allows this.
 - Collect a display name only: no IC numbers, no real patient data.
 - Keep the default district fictional. Do not publish real critical sites or response gaps.
 - No agency logos without written permission.

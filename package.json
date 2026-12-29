@@ -1,6 +1,7 @@
 {
   "name": "ttx-bencana",
   "version": "0.2.0",
+  "license": "AGPL-3.0-only",
   "private": true,
   "scripts": {
     "start": "wrangler dev",

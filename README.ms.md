@@ -103,6 +103,12 @@ Saya gembira bekerjasama dengan sesiapa sahaja: jurulatih, pasukan tindak balas,
 
 Aplikasi ini percuma. Jika ia berguna, anda boleh [menyokong pembangun melalui Ko-fi](https://ko-fi.com/jerrychiengct). Wang itu untuk pembangun secara peribadi. Ini bukan kutipan amal atau bantuan bencana, dan tiada bahagian untuk mana-mana agensi.
 
+## Lesen
+
+Hak cipta (C) 2026 Jerry Chieng Chin Tung. TTX Bencana dilesenkan di bawah [GNU Affero General Public License, versi 3](LICENSE) (AGPL-3.0). Anda boleh menggunakan, mengubah dan berkongsi projek ini. Jika anda berkongsi versi yang diubah, atau membenarkan orang lain menggunakannya melalui rangkaian, anda mesti menawarkan kod sumbernya di bawah lesen yang sama.
+
+Lesen ini tidak meliputi nama "TTX Bencana" atau logo, di mana-mana pun ia muncul. Beri nama dan logo sendiri kepada versi yang diubah, supaya tiada orang menyangka ia versi asal. Fail dalam `public/vendor/` kekal di bawah lesen MIT masing-masing. Teks lesen dalam bahasa Inggeris ialah teks yang sah.
+
 ## Penghargaan
 
 3D oleh [three.js](https://threejs.org), kod QR oleh [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), jenis huruf [Overpass](https://fonts.google.com/specimen/Overpass). Semua gambar di sini diambil daripada aplikasi ini sendiri; `node docs/pictures/make.mjs` menghasilkannya semula.
