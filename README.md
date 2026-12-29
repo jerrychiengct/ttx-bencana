@@ -101,7 +101,7 @@ TTX Bencana is made by [Jerry Chieng Chin Tung](https://github.com/jerrychiengct
 
 I am happy to collaborate with anyone: trainers, responders, designers, developers or translators. Find me on GitHub or [Ko-fi](https://ko-fi.com/jerrychiengct).
 
-The app is free. If it is useful to you, you can [donate on Ko-fi](https://ko-fi.com/jerrychiengct). Donations go to the creator, not to any agency.
+The app is free. If it is useful to you, you can [support the developer on Ko-fi](https://ko-fi.com/jerrychiengct). The money goes to the developer personally. It is not a charity or disaster relief collection, and nothing goes to any agency.
 
 ## Credits
 

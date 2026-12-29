@@ -101,7 +101,7 @@ TTX Bencana dibina oleh [Jerry Chieng Chin Tung](https://github.com/jerrychiengc
 
 Saya gembira bekerjasama dengan sesiapa sahaja: jurulatih, pasukan tindak balas, pereka, pembangun atau penterjemah. Hubungi saya melalui GitHub atau [Ko-fi](https://ko-fi.com/jerrychiengct).
 
-Aplikasi ini percuma. Jika ia berguna, anda boleh [menderma melalui Ko-fi](https://ko-fi.com/jerrychiengct). Derma adalah untuk pencipta, bukan mana-mana agensi.
+Aplikasi ini percuma. Jika ia berguna, anda boleh [menyokong pembangun melalui Ko-fi](https://ko-fi.com/jerrychiengct). Wang itu untuk pembangun secara peribadi. Ini bukan kutipan amal atau bantuan bencana, dan tiada bahagian untuk mana-mana agensi.
 
 ## Penghargaan
 

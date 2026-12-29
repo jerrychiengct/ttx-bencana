@@ -65,4 +65,4 @@ Resource requests between agencies, text radio channels, rewind to a checkpoint,
 - No agency logos without written permission.
 - Phone control is tap-to-order, not a joystick.
 - Every visible string goes in both languages.
-- The how-to steps and creator section are in the app (`drawInfo`) and both READMEs; change them together. The creator section holds only a name, GitHub and Ko-fi: add no other personal details.
+- The how-to steps and creator section are in the app (`drawInfo`) and both READMEs; change them together. The creator section holds only a name, GitHub and Ko-fi: add no other personal details. Ko-fi wording is "support the developer" / "sokong pembangun", never donate, donor or derma, and says it is not a charity or relief collection.
