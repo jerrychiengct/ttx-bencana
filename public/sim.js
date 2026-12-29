@@ -116,7 +116,7 @@ class Sim {
       case 'osmc.treat': if (!C || C.at !== 3 || C.tr) return 'e_cas'; if (!S.mbsUp) return 'e_mbs'; if (S.cas.filter(c => c.tr === 1).length >= 3) return 'e_teams'; if (this.mbsHit()) return 'e_plume'; C.tr = 1; C.left = C.tag === 1 ? 330 : 210; this.done('treat1'); this.log('osmc', 'treat', C.i); return null;
       case 'osmc.retri': { if (!C || (C.at !== 3 && C.at !== 4)) return 'e_cas'; const n = +a.g; if (![1,2,3].includes(n)) return 'e_cas'; C.tag = n; if (n === 3) C.at = 4; else if (C.at === 4) { C.at = 2; C.left = 90; } this.log('osmc', 'retri', C.i, n); return null; }
       case 'mes.walk': if (!S.teamIn) return 'e_team'; if (!S.zones) return 'e_zones'; { const w = S.cas.filter(c => c.at === 0 && CAS[c.i][0]); if (!w.length) return 'e_done'; w.forEach(c => { c.at = 1; }); this.log('mes', 'walk', w.length); } return null;
-      case 'mes.tag': { if (!S.teamIn) return 'e_team'; const g = +a.g; if (!C || C.at !== 1 || ![1,2,3,4].includes(g)) return 'e_cas'; C.tag = g; if (!C.first) C.first = g; this.done('tag1'); this.log('mes', 'tag', C.i, g); if (S.cas.every(c => c.tag)) this.done('tagall'); return null; }
+      case 'mes.tag': { if (!S.teamIn) return 'e_team'; const g = +a.g; if (!C || C.at !== 1 || ![1,2,3,4].includes(g)) return 'e_cas'; if (!C.first) { C.first = g; C.due = TAGS.indexOf(START(this.find(C))); } C.tag = g; this.done('tag1'); this.log('mes', 'tag', C.i, g); if (S.cas.every(c => c.tag)) this.done('tagall'); return null; }
       case 'trans.scene': if (!u) return 'e_pick'; if (u.load.length) return 'e_loaded'; this.send(u, S.mbs || this.ccp(), 'scene'); this.done('amb'); this.log('trans', 'scene', u.id); return null;
       case 'trans.load': if (!u || !C) return 'e_pick'; if (u.s !== 'idle' || !S.mbs || d2(u.p, S.mbs) > 4) return 'e_notatbase'; if (C.at !== 3) return 'e_cas'; if (C.tr === 1) return 'e_treating'; if (u.load.length >= 2) return 'e_full';
         if (C.tag === 1 && u.load.some(i => S.cas[i].tag === 1)) return 'e_onered'; C.at = 5; u.load.push(C.i); if (!C.tr) this.viol('untreated', C.i); this.log('trans', 'load', C.i, u.id); return null;
@@ -186,7 +186,9 @@ class Sim {
     if (k === 'decon') { u.s = 'work'; u.left = 150; return; }
     if (k === 'closeA' || k === 'closeB') { S[k] = 1; this.done(k); this.log('traf', k); }
     if (k === 'route') { S.route = 1; this.done('route'); this.log('traf', 'route'); }
-    if (k === 'bodies') { S.cas.filter(c => c.at === 1 && c.tag === 4).forEach(c => { c.at = 7; }); this.done('bodies'); this.log('traf', 'bodies'); }
+    if (k === 'bodies') { // a living patient tagged Black is not taken away: back to triage, and noted for the review
+      const q = S.cas.filter(c => c.at === 1 && c.tag === 4), dead = q.filter(c => c.dead); q.filter(c => !c.dead).forEach(c => { c.tag = 0; this.viol('live_black', c.i); });
+      if (dead.length) { dead.forEach(c => { c.at = 7; }); this.done('bodies'); this.log('traf', 'bodies'); } }
     if (k === 'team') { S.teamIn = 1; this.log('hosp', S.pktk ? 'teamin' : 'teamwait'); if (!S.pktk) this.viol('no_checkin'); }
     if (k === 'mbs') { S.mbsUp = 1; this.done('mbs'); this.log('osmc', 'mbsup'); }
     if (k === 'hosp') {
@@ -208,13 +210,17 @@ class Sim {
   unload(u) { const S = this.S, d = u.dest; for (const i of u.load) { const c = S.cas[i]; c.at = 6; c.dest = d; c.moved = Math.round(S.t);
       if (d === 'HD') { const j = c.tag === 1 ? 0 : 1; if (++S.hosp.n[j] > this.cap(j)) this.viol('overload', j); } this.log('trans', 'arr' + d, i); } u.load = []; }
 
+  // For the review. The right first tag is the one that fitted the patient when tagged, because patients get worse while waiting.
+  static due(c) { return c.due || TAGS.indexOf(START(CAS[c.i])); }
+  static cared(c) { return !c.dead && (c.at === 6 || (c.at === 4 && START(CAS[c.i]) === 'G')); }
+
   casualty(c, dt) {
     const S = this.S; if (c.at === 1 && c.tag && !(c.con && c.tag !== 4)) { if (c.tag === 3) { c.at = 4; } else if (c.tag < 3 && S.mbsUp) { c.at = 2; c.left = 90; } }
     if (c.at === 2) { c.left -= dt; if (c.left <= 0) c.at = 3; }
     if (c.tr === 1 && !this.mbsHit()) { c.left -= dt; if (c.left <= 0) { c.tr = 2; this.log('osmc', 'treated', c.i); } }
     if (c.dead || c.at === 6) return; const t = START(CAS[c.i]);
     c.h -= dt/60 * (t === 'R' ? 1.5 : t === 'Y' ? 0.75 : 0.05) * (c.tr === 2 ? 0.2 : c.tr === 1 ? 0.5 : 1);
-    if (c.h <= 0) { c.h = 0; c.dead = 1; this.log('!', 'died', c.i); S.lost = (S.lost || 0) + 1; }
+    if (c.h <= 0) { c.h = 0; c.dead = 1; c.died = Math.round(S.t); this.log('!', 'died', c.i); S.lost = (S.lost || 0) + 1; }
   }
 
   /* Computer cover for empty seats: one sensible order at a time, at a human pace. */
@@ -245,10 +251,10 @@ class Sim {
     a: { code: S.code, st: S.st, phase: S.phase, t: Math.round(S.t), speed: S.speed, paused: S.paused, bots: S.bots, wind: S.wind, rain: S.rain, plume: r(S.plume), leak: Math.round(S.leak*100)/100, known: S.known, decon: S.decon, zones: S.zones, pktk: S.pktk, mbs: S.mbs, mbsUp: S.mbsUp || 0, teamIn: S.teamIn || 0, mbsReq: S.mbsReq, fcap: S.fcap, closeA: S.closeA, closeB: S.closeB, route: S.route,
       hosp: S.hosp, walkin: S.walkin ? 1 : 0, level: S.level, rec: S.rec, pkob: S.pkob, shelter: S.shelter, opened: S.opened, warned: S.warned, inside: S.inside, reg: S.reg, stateHelp: S.stateHelp ? Math.round(S.stateHelp) : 0, media: S.media, stmt: S.stmt, sit: S.sit || 0, exposed: Math.round(S.exposed), ev: S.ev, seq: S.seq, lost: S.lost || 0 },
     u: S.units.map(u => [r(u.p[0]), r(u.p[1]), u.s, u.k, Math.max(0, Math.round(u.left)), u.ok, u.load, u.dest]),
-    c: S.cas.map(c => [c.at, c.tag, Math.round(c.h), c.con, c.tr, Math.max(0, Math.round(c.left)), c.dead, c.dest, c.moved, c.first || 0]),
+    c: S.cas.map(c => [c.at, c.tag, Math.round(c.h), c.con, c.tr, Math.max(0, Math.round(c.left)), c.dead, c.dest, c.moved, c.first || 0, c.due || 0, c.died || 0]),
     l: { end: S.phase === 'end' ? 1 : 0, viol: S.phase === 'end' ? S.viol.slice(0, 30) : [], log: S.log.slice(-14), ms: S.ms, seats: Object.fromEntries(Object.entries(S.seats).map(([k, v]) => [k, v.name])) } }; }
   static unpack(o) { const S = Object.assign(newState('', ''), o.a); if (o.u) S.units = o.u.map((q, i) => ({ id: UNITS[i][0], p: [q[0], q[1]], path: [], s: q[2], k: q[3], left: q[4], ok: q[5], load: q[6], dest: q[7] }));
-    if (o.c) S.cas = o.c.map((q, i) => ({ i, at: q[0], tag: q[1], h: q[2], con: q[3], tr: q[4], left: q[5], dead: q[6], dest: q[7], moved: q[8], first: q[9] })); if (o.l) { S.log = o.l.log; S.ms = o.l.ms; S.viol = o.l.viol || []; S.seats = Object.fromEntries(Object.entries(o.l.seats).map(([k, v]) => [k, { name: v }])); } return S; }
+    if (o.c) S.cas = o.c.map((q, i) => ({ i, at: q[0], tag: q[1], h: q[2], con: q[3], tr: q[4], left: q[5], dead: q[6], dest: q[7], moved: q[8], first: q[9], due: q[10], died: q[11] })); if (o.l) { S.log = o.l.log; S.ms = o.l.ms; S.viol = o.l.viol || []; S.seats = Object.fromEntries(Object.entries(o.l.seats).map(([k, v]) => [k, { name: v }])); } return S; }
 }
 Object.assign(Sim, { X, NODES, EDGES, HWY, ROLES, CL, UNITS, CAS, MS, TAGS, START, d2, hwY, roadDist });
 root.Sim = Sim; if (typeof module !== 'undefined') module.exports = Sim;
