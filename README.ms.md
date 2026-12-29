@@ -11,6 +11,12 @@ TTX Bencana ialah latihan meja bencana yang berjalan dalam pelayar. Semua orang 
 >
 > Ini bukan panduan operasi atau klinikal. Daerah dalam latihan ini rekaan dan tiada data pesakit digunakan. Dalam kecemasan sebenar, hubungi 999.
 
+## Tonton filem
+
+<a href="docs/video/ttx-bencana-film.mp4"><img src="docs/pictures/film.jpg" alt="Mainkan filem. Satu ambulans menunggu di sebelah dua mangsa merah. Tanda-tanda mereka tertera pada dua kad, di atas soalan: Siapa dahulu?"></a>
+
+51 saat, dengan bunyi dan tanpa suara latar. Filem ini dibuat daripada meja 3D aplikasi sendiri dan kejadian rekaan. Pencahayaan malam dan sudut kamera ditambah untuk filem.
+
 ## Cara guna
 
 **Bersama kumpulan**
