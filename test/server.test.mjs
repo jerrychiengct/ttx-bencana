@@ -1,5 +1,5 @@
 // Talks to the real server code directly: forged orders, resends, limits, 30 phones, and a server restart.
-import assert from 'assert'; import crypto from 'crypto'; import { serve, tempStore, sleep, until } from './serve.mjs';
+import assert from 'assert'; import fs from 'fs'; import crypto from 'crypto'; import { serve, tempStore, sleep, until } from './serve.mjs';
 const ROLES = ['kom', 'traf', 'fc', 'osmc', 'mes', 'trans', 'hosp', 'apm', 'jpbd'], key = () => crypto.randomBytes(16).toString('hex');
 let srv, n = 0;
 async function client(code, k, host) { const ws = new WebSocket(srv.url.replace('http', 'ws') + '/ws/' + code), c = { ws, key: k, acks: {}, s: {}, count: 0, closed: 0,
@@ -9,6 +9,13 @@ async function client(code, k, host) { const ws = new WebSocket(srv.url.replace(
 const make = async () => (await fetch(srv.url + '/api/rooms', { method: 'POST', body: '{"st":"Sarawak"}' })).json();
 const store = tempStore(); srv = await serve(store);
 try {
+  // the film: whole, in parts (iPhones), from the end, and past the end
+  const film = fs.readFileSync(new URL('../public/film.mp4', import.meta.url)), part = async (range, method = 'GET') => { const r = await fetch(srv.url + '/film.mp4', { method, headers: range ? { range } : {} }); return [r.status, Buffer.from(await r.arrayBuffer()), r.headers.get('content-range'), r.headers.get('content-type')]; };
+  const all = await part(); assert.strictEqual(all[0], 200); assert.strictEqual(all[3], 'video/mp4'); assert.ok(all[1].equals(film), 'whole film');
+  const p1 = await part('bytes=0-1'); assert.strictEqual(p1[0], 206); assert.strictEqual(p1[2], `bytes 0-1/${film.length}`); assert.ok(p1[1].equals(film.subarray(0, 2)));
+  const p2 = await part('bytes=5000000-'); assert.strictEqual(p2[0], 206); assert.ok(p2[1].equals(film.subarray(5000000)), 'rest of the film');
+  assert.ok((await part('bytes=-500'))[1].equals(film.subarray(-500)), 'end of the film'); assert.strictEqual((await part(`bytes=${film.length}-`))[0], 416); assert.strictEqual((await part('', 'HEAD'))[0], 200);
+
   const room = await make(); assert.match(room.code, /^[A-Z]{4}$/); assert.match(room.key, /^[0-9a-f]{32}$/);
   let host = await client(room.code, room.key, 1); await until(() => host.s.l, 'host state'); assert.strictEqual(host.s.a.st, 'Sarawak');
   assert.ok(!JSON.stringify(host.s).includes(room.key), 'keys never leave the server');

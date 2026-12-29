@@ -24,6 +24,7 @@ Multiplayer disaster tabletop exercise (TTX) for Malaysian agencies. One host sc
 - `public/app.js`: screens, role panels, the link between phones and host (`openNet`), and the after-action review.
 - `public/net.js`: the phone and host side of the server link: reconnecting, and resending orders until answered.
 - `public/logo.svg`: the official logo, traced from the owner's image. `logo-180.png` is the phone home-screen icon; `icon.svg` is a simplified version for the browser tab only.
+- `public/film.mp4`: the film. Both READMEs link to it on the live site, because GitHub does not play it. `server/worker.js` sends it in parts, which iPhones need.
 - `public/vendor/`: unmodified copies of three.js r128 and qrcode-generator 2.0.4.
 - `server/room.js`: one room: seats, keys, and every check on a message. No network code.
 - `server/worker.js`: Cloudflare Worker and Durable Object: sockets, clock, saving. Settings in `wrangler.jsonc`.

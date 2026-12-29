@@ -7,6 +7,18 @@ const TICK = 250, PUSH = 900, SAVE = 2000, PHONE_STALE = 30000, HOST_STALE = 900
 const json = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const hex = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => b.toString(16).padStart(2, '0')).join('');
 
+// Phones, iPhones above all, ask for a video in parts. Static files here are only sent whole, so this cuts the part asked for.
+async function film(req, env) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return new Response(null, { status: 405 });
+  const all = await env.ASSETS.fetch(new Request(new URL('/film.mp4', req.url), { method: 'GET' })); if (!all.ok) return all;
+  const h = new Headers(all.headers), ask = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || ''); h.set('accept-ranges', 'bytes'); h.set('content-type', 'video/mp4');
+  if (!ask || (!ask[1] && !ask[2])) return new Response(req.method === 'HEAD' ? null : all.body, { headers: h });
+  const buf = await all.arrayBuffer(), n = buf.byteLength, from = ask[1] ? +ask[1] : Math.max(0, n - ask[2]), to = ask[1] && ask[2] ? Math.min(+ask[2], n - 1) : n - 1;
+  if (from >= n || from > to) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${n}` } });
+  h.set('content-range', `bytes ${from}-${to}/${n}`); h.set('content-length', String(to - from + 1));
+  return new Response(req.method === 'HEAD' ? null : new Uint8Array(buf, from, to - from + 1), { status: 206, headers: h });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url), ip = req.headers.get('cf-connecting-ip') || 'local';
@@ -14,6 +26,7 @@ export default {
     const foreign = origin && (() => { try { return new URL(origin).host !== url.host; } catch { return true; } })();
     const room = c => env.ROOMS.get(env.ROOMS.idFromName(c), { locationHint: 'apac-se' });
     if (url.pathname === '/api/ping') return json({ ttx: 1 });
+    if (url.pathname === '/film.mp4') return film(req, env);
     if (foreign) return json({ e: 'origin' }, 403);
     if (url.pathname === '/api/rooms' && req.method === 'POST') {
       if (!(await env.CREATE_LIMIT.limit({ key: ip })).success) return json({ e: 'busy' }, 429);
