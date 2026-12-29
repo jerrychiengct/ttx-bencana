@@ -15,7 +15,7 @@ TTX Bencana is a disaster tabletop exercise that runs in the browser. The room w
 
 <a href="docs/video/ttx-bencana-film.mp4"><img src="docs/pictures/film.jpg" alt="Play the film. One ambulance waits beside two red patients. Their signs are on two cards, above the question: Siapa dahulu? Who goes first?"></a>
 
-51 seconds, with sound and no narration. It is made from the app's own 3D table and a fictional incident. The night lighting and camera angles were added for the film.
+56 seconds, with sound and no narration. It is made from the app's own 3D table and a fictional incident. The night lighting and camera angles were added for the film.
 
 ## How to use it
 
